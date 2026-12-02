@@ -1,4 +1,5 @@
 Shahzaib AI website (static). GitHub Pages par bina kisi build ke chalti hai.
-1) config.js mein apna githubUser aur email likhen.
-2) sitemap.xml aur robots.txt mein YOUR_USERNAME / YOUR_SITE_REPO apne asal naam se badal den.
-3) img/ mein shot1.png ... shot4.png (phone ke asal screenshots) rakhen aur index.html mein shot-wale dabbe <img src="img/shot1.png"> se badal den.
+Repo: onlineseekhly-png/shahzaib-ai-site — Live site: https://onlineseekhly-png.github.io/shahzaib-ai-site/
+1) Version, size, date aur SHA-256 config.js mein hain (window.SITE) — pages unhein wahan se uthate hain.
+2) Screenshots s-*.webp files hain, jo index.html ki gallery mein istemal hoti hain.
+3) APK (ShahzaibAI.apk) app ke build se khud is repo mein ajata hai; PC Setup GitHub Releases se ata hai.
