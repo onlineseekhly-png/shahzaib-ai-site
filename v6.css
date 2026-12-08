@@ -95,3 +95,6 @@ details:hover{border-color:rgba(139,92,246,.45)}
  .facts div{transition:border-color .2s}
  .facts div:hover{border-color:rgba(34,211,238,.4)}
 }
+
+/* Audit 2026-12-08: tap targets at least 44px (was 12-21 links/buttons <32px) */
+header a,header button,nav a,nav button,footer a,footer button,.btn{min-height:44px;padding-top:10px;padding-bottom:10px;box-sizing:border-box;display:inline-flex;align-items:center}
