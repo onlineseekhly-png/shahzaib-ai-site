@@ -67,6 +67,7 @@
   if("IntersectionObserver" in window && !noMotion){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);} });},{threshold:.08});
     document.querySelectorAll("main section").forEach(function(s,i){ if(i>0){s.classList.add("reveal");io.observe(s);} });
+    setTimeout(function(){document.querySelectorAll("main section.reveal").forEach(function(s){s.classList.add("in");});},2500);
   }
 
   // download card details come from config.js (the APK is served from this site)
