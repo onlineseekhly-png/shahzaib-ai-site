@@ -16,16 +16,18 @@
 
   // language switch (English first for search engines, Urdu one tap away)
   var root=document.documentElement, btn=document.getElementById("langbtn");
-  function setLang(l){
+  function setLang(l,save){
     root.setAttribute("data-lang",l);
     root.setAttribute("lang",l);
     root.setAttribute("dir", l==="ur"?"rtl":"ltr");
     if(btn) btn.textContent = l==="ur" ? "English" : "اردو";
-    try{localStorage.setItem("lang",l);}catch(e){}
+    if(save){ try{localStorage.setItem("lang",l);}catch(e){} }
   }
   var saved=null; try{saved=localStorage.getItem("lang");}catch(e){}
-  setLang(saved==="ur"?"ur":"en");
-  if(btn) btn.addEventListener("click",function(){ setLang(root.getAttribute("data-lang")==="ur"?"en":"ur"); });
+  var nav=(navigator.language||"").toLowerCase();
+  var first=(nav.indexOf("ur")===0||/-pk$/.test(nav))?"ur":"en";
+  setLang(saved==="ur"||saved==="en"?saved:first,false);
+  if(btn) btn.addEventListener("click",function(){ setLang(root.getAttribute("data-lang")==="ur"?"en":"ur",true); });
 
   // screens gallery (sidebar tabs)
   var tabs=document.querySelectorAll(".gal [role=tab]");

@@ -92,3 +92,21 @@ details:hover{border-color:rgba(139,92,246,.45)}
 
 /* Audit 2026-12-08: tap targets at least 44px (was 12-21 links/buttons <32px) */
 header a,header button,nav a,nav button,footer a,footer button,.btn{min-height:44px;padding-top:10px;padding-bottom:10px;box-sizing:border-box;display:inline-flex;align-items:center}
+
+/* Round 3: shorter mobile homepage + quick links + blog filters + author/trust boxes */
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.quicklinks a{border:1px solid var(--line,#334);border-radius:999px;padding:8px 13px;text-decoration:none;font-weight:600}
+.catbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.catbar button{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;cursor:pointer;font:inherit}
+.catbar button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.authorbox,.trustbox{border:1px solid var(--line,#334);border-radius:14px;padding:16px;margin:22px 0}
+@media (max-width:720px){
+ .waveband{display:none}
+ section.rv{padding-top:26px;padding-bottom:26px}
+ .hero{padding-top:22px;padding-bottom:18px}
+ #screens .pshot{max-width:230px;margin-inline:auto}
+ #photo-edits .fshots>*:nth-child(n+3){display:none}
+ #more-blogs .posts>*:nth-child(n+4){display:none}
+ #faq details:nth-of-type(n+5){display:none}
+ .bento{gap:10px}.tile{padding:16px}
+}
