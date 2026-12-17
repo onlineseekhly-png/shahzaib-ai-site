@@ -82,14 +82,14 @@
     if(!ck){
       var b=document.createElement("div");
       b.setAttribute("role","status");
-      b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#0E1B3D;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.4)";
+      b.id="cookiebar";var mob=window.matchMedia("(max-width:720px)").matches;b.style.cssText="position:fixed;z-index:9998;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#0E1B3D;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;flex-wrap:wrap;"+(mob?"left:12px;right:12px;bottom:142px;":"right:84px;bottom:16px;max-width:420px;");
       var t=document.createElement("span");
       t.textContent="This site uses cookies for ads (Google AdSense) and remembers your theme. ";
       var a=document.createElement("a");
       a.href="privacy.html"; a.textContent="Privacy policy"; a.style.color="#F5A700";
       var ok=document.createElement("button");
       ok.type="button"; ok.textContent="OK";
-      ok.style.cssText="margin-left:10px;background:#F5A700;color:#111;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer";
+      ok.style.cssText="margin-left:auto;flex:none;background:#F5A700;color:#111;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer";
       ok.addEventListener("click",function(){ try{localStorage.setItem("cookie-ok","1");}catch(e){} if(b.parentNode) b.parentNode.removeChild(b); });
       b.appendChild(t); b.appendChild(a); b.appendChild(ok);
       if(document.body) document.body.appendChild(b);
