@@ -110,3 +110,15 @@ header a,header button,nav a,nav button,footer a,footer button,.btn{min-height:4
  #faq details:nth-of-type(n+5){display:none}
  .bento{gap:10px}.tile{padding:16px}
 }
+
+/* Round 4: Urdu/English mixed-line order + shorter mobile homepage */
+span.en,span.ur{unicode-bidi:isolate}
+html[data-lang="ur"] body{line-height:1.9}
+@media (max-width:720px){
+ #pc-download,#new{display:none}
+ #features .tile:nth-child(n+5){display:none}
+ #faq details:nth-of-type(n+4){display:none}
+ #more-blogs .posts>*:nth-child(n+3){display:none}
+ #photo-edits .fshots>*:nth-child(n+2){display:none}
+ section.rv{padding-top:20px;padding-bottom:20px}
+}
