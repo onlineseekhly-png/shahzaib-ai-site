@@ -76,7 +76,7 @@
 <section class="kbtool" aria-label="Compress image to exact KB tool">
 <label class="pick" for="file">📷 <span class="en" lang="en">Choose a photo</span><span class="ur" lang="ur" dir="rtl">تصویر چنیں</span>
 <small><span class="en" lang="en">JPG, PNG or WebP, up to 25 MB — the photo never leaves your phone</span><span class="ur" lang="ur" dir="rtl">JPG، PNG یا WebP، زیادہ سے زیادہ 25 MB — تصویر فون سے باہر نہیں جاتی</span></small></label>
-<input id="file" type="file" accept="image/jpeg,image/png,image/webp,.heic,.heif" hidden>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp,.heic,.heif" aria-label="Choose a photo, JPG PNG or WebP" hidden>
 <div class="presets" id="presets" dir="ltr">
 <button type="button" data-kb="20">20 KB</button>
 <button type="button" data-kb="50" class="sel">50 KB</button>
@@ -97,7 +97,7 @@
 <div><span><span class="en" lang="en">Size reduced by</span><span class="ur" lang="ur" dir="rtl">سائز کتنا کم ہوا</span></span><b id="saved" dir="ltr">—</b></div>
 </div>
 <img class="preview" id="preview" alt="Compressed photo preview">
-<a class="dl" id="dl" download="shahzaibai-compressed.jpg">⬇ <span class="en" lang="en">Download compressed photo</span><span class="ur" lang="ur" dir="rtl">چھوٹی کی گئی تصویر ڈاؤن لوڈ کریں</span></a>
+<a class="dl" id="dl" download="shahzaibai-compressed.jpg">⬇ <span class="en" lang="en">Download compressed photo (JPG)</span><span class="ur" lang="ur" dir="rtl">چھوٹی کی گئی تصویر ڈاؤن لوڈ کریں (JPG)</span></a>
 <p class="note" id="msg" role="status"></p>
 </section>
 <h2><span class="en" lang="en">How to compress a photo to 20KB, 50KB, 100KB or 200KB</span><span class="ur" lang="ur" dir="rtl">تصویر کو 20KB، 50KB، 100KB یا 200KB تک کیسے چھوٹا کریں</span></h2>
@@ -163,7 +163,7 @@ const STR = {
   en: {
     choose: 'First choose a photo', opening: 'Opening photo…', ready: 'Compress photo',
     again: 'Compress again', working: p => 'Compressing… ' + p + '%',
-    reset: '↺ Reset — start with a new photo', download: '⬇ Download compressed photo',
+    reset: '↺ Reset — start with a new photo', download: '⬇ Download compressed photo (JPG)', previewAlt: 'Preview of your compressed photo',
     notImage: 'This is not a photo file. Choose a JPG, PNG or WebP photo.',
     tooBig: mb => 'This photo is bigger than 25 MB (' + mb + ' MB). To protect your phone memory, make it smaller first or choose another photo.',
     heic: 'This format could not open in this browser (for example HEIC). Please choose a JPG, PNG or WebP photo.',
@@ -183,7 +183,7 @@ const STR = {
   ur: {
     choose: 'پہلے تصویر چنیں', opening: 'تصویر کھل رہی ہے…', ready: 'تصویر چھوٹی کریں',
     again: 'دوبارہ چھوٹی کریں', working: p => 'چھوٹی ہو رہی ہے… ' + p + '%',
-    reset: '↺ ری سیٹ — نئی تصویر سے شروع کریں', download: '⬇ چھوٹی کی گئی تصویر ڈاؤن لوڈ کریں',
+    reset: '↺ ری سیٹ — نئی تصویر سے شروع کریں', download: '⬇ چھوٹی کی گئی تصویر ڈاؤن لوڈ کریں (JPG)', previewAlt: 'آپ کی چھوٹی کی گئی تصویر کا پیش نظارہ',
     notImage: 'یہ تصویر والی فائل نہیں ہے۔ JPG، PNG یا WebP تصویر چنیں۔',
     tooBig: mb => 'یہ تصویر 25 MB سے بڑی ہے (' + mb + ' MB)۔ فون کی میموری بچانے کے لیے پہلے اسے چھوٹا کریں یا دوسری تصویر چنیں۔',
     heic: 'یہ فارمیٹ اس براؤزر میں نہیں کھل سکا (مثلاً HEIC)۔ براہ کرم JPG، PNG یا WebP تصویر چنیں۔',
@@ -225,7 +225,7 @@ function renderResult(){
   const note = t.jpgNote + (r.w < r.bmpW ? t.pixelNote(r.bmpW, r.bmpH, r.w, r.h) : '');
   $('msg').textContent = (r.inRange ? t.done : (r.underMin ? t.under(r.kb.toFixed(1), r.minKb) : t.over)) + note;
 }
-function renderLabels(){ renderGo(); $('reset').textContent = T().reset; $('dl').textContent = T().download; renderSaved(); renderMsg(); }
+function renderLabels(){ renderGo(); $('reset').textContent = T().reset; $('dl').textContent = T().download; $('preview').alt = T().previewAlt; renderSaved(); renderMsg(); }
 new MutationObserver(renderLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
 // Race condition se bachao: kaam chalte hue photo badalna / Reset dabana band,
