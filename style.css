@@ -45,9 +45,9 @@ html[data-lang="ur"] .hero h1 small{font-family:"Noto Nastaliq Urdu",serif;line-
 /* orb + wave */
 .heroart{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:1/1.05}
 .orb{position:absolute;left:50%;top:48%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(165,243,252,.75) 9%,rgba(245,167,0,.35) 28%,rgba(14,27,61,.85) 62%,#1e1b4b 100%);
+background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(255,214,120,.75) 9%,rgba(245,167,0,.35) 28%,rgba(14,27,61,.85) 62%,#0E1B3D 100%);
 box-shadow:0 0 60px 6px rgba(245,167,0,.35),0 0 140px 30px rgba(245,167,0,.35),inset 0 0 40px rgba(255,255,255,.25);animation:float 7s ease-in-out infinite}
-.orb::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid rgba(125,211,252,.45);animation:spin 22s linear infinite;border-top-color:transparent;border-bottom-color:rgba(245,167,0,.55)}
+.orb::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid rgba(245,167,0,.45);animation:spin 22s linear infinite;border-top-color:transparent;border-bottom-color:rgba(245,167,0,.55)}
 .orb::after{content:"";position:absolute;inset:-22%;border-radius:50%;border:1px dashed rgba(245,167,0,.4);animation:spin 38s linear infinite reverse}
 @keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-54%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -97,7 +97,7 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:800;max-width:22ch}
 
 .privacy-band{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border-radius:28px;padding:28px 32px}
 .privacy-band svg{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(245,167,0,.5))}
-.privacy-band svg path:first-child{fill:#6D28D9}
+.privacy-band svg path:first-child{fill:#F5A700}
 .privacy-band h3{font-size:24px;margin-bottom:4px}.privacy-band p{margin:0;color:var(--muted)}
 
 details{border-radius:18px;padding:4px 22px;margin:10px 0}
