@@ -2,7 +2,7 @@
   var C=window.SITE||{}, ur=function(){return document.documentElement.getAttribute("data-lang")==="ur"};
   function two(en,u){return '<span class="en" lang="en">'+en+'</span><span class="ur" lang="ur" dir="rtl">'+u+'</span>';}
   // download bar (mobile) + whatsapp help
-  if(!/install\.html$/.test(location.pathname)){
+  if(!/install(\.html)?$/.test(location.pathname)){
     var b=document.createElement("div"); b.className="dlbar on";
     b.innerHTML='<a class="btn" href="'+(C.apkFile||"https://shahzaibai.com/ShahzaibAI.apk")+'" data-track="download">'+two("Download free APK","مفت APK ڈاؤن لوڈ")+'</a><small>v'+(C.version||"")+' · '+(C.apkSize||"")+'</small>';
     document.body.appendChild(b);
@@ -28,7 +28,7 @@
 })();
 (function(){
   var nav=document.querySelector(".top nav"); if(!nav) return;
-  var links=[["index.html#features","Features","خصوصیات"],["index.html#new","Videos","ویڈیوز"],["commands.html","Voice commands","کمانڈز"],["install.html","Install","انسٹال"],["blog.html","Blog","بلاگ"],["about.html","About","تعارف"],["install.html#bug","Contact / report a bug","رابطہ / مسئلہ بتائیں"]];
+  var links=[["/#features","Features","خصوصیات"],["/#new","Videos","ویڈیوز"],["commands","Voice commands","کمانڈز"],["install","Install","انسٹال"],["blog","Blog","بلاگ"],["about","About","تعارف"],["install#bug","Contact / report a bug","رابطہ / مسئلہ بتائیں"]];
   var b=document.createElement("button");b.className="mbtn";b.type="button";b.setAttribute("aria-label","Menu");b.setAttribute("aria-expanded","false");b.textContent="☰";
   var p=document.createElement("div");p.className="mpanel";
   p.innerHTML=links.map(function(l){return '<a href="'+l[0]+'"><span class="en" lang="en">'+l[1]+'</span><span class="ur" lang="ur" dir="rtl">'+l[2]+'</span></a>';}).join("");
