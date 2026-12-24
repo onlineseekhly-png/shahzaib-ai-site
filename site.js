@@ -3,7 +3,7 @@
   var user = C.githubUser;
   if(!user && /\.github\.io$/.test(location.hostname)) user = location.hostname.split(".")[0];
   var apk = C.apkFile || "https://shahzaibai.com/ShahzaibAI.apk";
-  var rel = "changelog.html";
+  var rel = "changelog";
   document.querySelectorAll("[data-apk]").forEach(function(a){a.href=apk;});
   document.querySelectorAll("[data-releases]").forEach(function(a){a.href=rel;});
   document.querySelectorAll("[data-version]").forEach(function(e){e.textContent=C.version||"";});
@@ -88,7 +88,7 @@
       var t=document.createElement("span");
       t.textContent="This site uses cookies for ads (Google AdSense) and remembers your theme. ";
       var a=document.createElement("a");
-      a.href="privacy.html"; a.textContent="Privacy policy"; a.style.color="#F5A700";
+      a.href="privacy"; a.textContent="Privacy policy"; a.style.color="#F5A700";
       var ok=document.createElement("button");
       ok.type="button"; ok.textContent="OK";
       ok.style.cssText="margin-left:auto;flex:none;background:#F5A700;color:#111;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer";
